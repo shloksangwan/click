@@ -2693,7 +2693,7 @@ class Option(Parameter):
         if self.is_flag:
             action = f"{action}_const"
 
-            if self.is_bool_flag and self.secondary_opts:
+            if self.is_bool_flag or self.secondary_opts:
                 parser.add_option(
                     obj=self, opts=self.opts, dest=self.name, action=action, const=True
                 )
